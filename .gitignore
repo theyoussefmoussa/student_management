@@ -3,3 +3,6 @@
 
 # Virtual environment
 .venv/
+
+# Database Python cache
+database/__pycache__/
