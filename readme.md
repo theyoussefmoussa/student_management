@@ -7,19 +7,31 @@
 
 A command-line student tracker built with Python and PostgreSQL.
 
-**Status:** Early development. The project structure, database schema and connection test are in place. CLI features are not implemented yet.
+**Status:** In development. Adding and deactivating students is implemented.
+
+## Features
+
+- Add a student
+- Deactivate a student
+- Input validation for username, name and level
 
 ## Project Structure
 
 ```
 .
 ├── database/
-│   ├── schema.sql          # Table definition
-│   └── test_connection.py  # Database connection check
-├── src/                    # Application code
-├── .env.example            # Environment variables template
+│   ├── __init__.py
+│   ├── connection.py          # Database connection
+│   └── schema.sql             # Table definition
+├── src/
+│   ├── constants.py           # Shared constants
+│   ├── student_operations.py  # Add and deactivate students
+│   └── utils.py               # Helper functions
+├── tests/
+│   └── test_validators.py     # Validator tests
+├── .env.example
 ├── .gitignore
-├── main.py                 # Entry point (empty for now)
+├── main.py                    # Entry point
 ├── readme.md
 └── requirements.txt
 ```
@@ -42,6 +54,14 @@ One table, `student`, holds the basic information: `username`, `name`, `level` a
 
 2. Copy `.env.example` to `.env` and fill in your values:
 
+   ```env
+   host=localhost
+   port=5432
+   dbname=student_tracker
+   user=postgres
+   password=
+   ```
+
 3. Create the database and load the schema, using the same values as in `.env`:
 
    ```bash
@@ -49,11 +69,12 @@ One table, `student`, holds the basic information: `username`, `name`, `level` a
    psql -h localhost -p 5432 -U postgres -d student_tracker -f database/schema.sql
    ```
 
-4. Test the connection:
+## Running Tests
 
-   ```bash
-   python3 database/test_connection.py
-   ```
+```bash
+pip install pytest
+python -m pytest
+```
 
 ## Author
 
