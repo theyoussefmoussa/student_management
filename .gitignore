@@ -6,3 +6,4 @@
 
 # Database Python cache
 database/__pycache__/
+__pycache__/
