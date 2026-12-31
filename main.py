@@ -1,16 +1,23 @@
-from src.student_operations import add_student
+from src.student_operations import add_student, deactivate_student
 
 print('-' * 30, "Student Management System", '-' * 30)
 while True:
     print('\n Select an option:')
     print('1. Add a student')
+    print('2. Deactivate a student')
     print('0. Exit')
 
     choice = input('Enter your choice: ')
-    if choice == '1':
-        add_student()
-    elif choice == '0' or choice.lower() == 'exit':
+
+    if choice == '0' or choice.lower() == 'exit':
         print('Exiting the program.')
         break
+    
+    if choice == '1':
+        add_student()
+    
+    elif choice == '2':
+        deactivate_student()
+        
     else: 
         print('Invalid choice. Please try again.')

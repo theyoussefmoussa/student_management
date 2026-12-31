@@ -23,3 +23,46 @@ def add_student():
         conn.commit()
         cursor.close()
         conn.close()
+
+
+def deactivate_student():
+    username = validate_student_username(
+        input("Enter the student's username to deactivate: ")
+    )
+
+    conn = get_connection()
+
+    if conn is None:
+        print("Database connection failed.")
+        return
+
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute(
+            """
+            UPDATE students
+            SET is_active = FALSE
+            WHERE username = %s AND is_active = TRUE
+            RETURNING username
+            """,
+            (username,)
+        )
+
+        result = cursor.fetchone()
+
+        if result:
+            conn.commit()
+            print(f"Student {username} deactivated successfully.")
+        else:
+            print("Student not found or already deactivated.")
+
+    except Exception as e:  # noqa: BLE001
+        print(f"Error deactivating student: {e}")
+
+    finally:
+        if cursor:
+            cursor.close()
+        conn.close()
