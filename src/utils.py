@@ -10,7 +10,7 @@ from src.constants import (
 def validate_student_name(student_name):
     while True:
         student_name = student_name.strip()
-
+        student_name = student_name.title()
         if len(student_name) < MINIMUM_STUDENT_NAME_LENGTH:
             print(
                 f"Student name must be at least "

@@ -1,4 +1,3 @@
-
 from src.constants import (
     MAXIMUM_STUDENT_NAME_LENGTH,
     MAXIMUM_STUDENT_USERNAME_LENGTH,
@@ -24,12 +23,19 @@ def mock_inputs(monkeypatch, inputs):
 # ==========================================
 
 def test_valid_student_name():
-    name = "Youssef Moussa"
-    assert validate_student_name(name) == name
+    assert validate_student_name("Youssef Moussa") == "Youssef Moussa"
 
 
 def test_student_name_strips_whitespace():
     assert validate_student_name("  Youssef Moussa  ") == "Youssef Moussa"
+
+
+def test_student_name_converts_to_title_case():
+    assert validate_student_name("youssef moussa") == "Youssef Moussa"
+
+
+def test_student_name_converts_uppercase_to_title_case():
+    assert validate_student_name("YOUSSEF MOUSSA") == "Youssef Moussa"
 
 
 def test_student_name_empty_input(monkeypatch):
@@ -54,13 +60,13 @@ def test_student_name_below_minimum_length(monkeypatch):
 def test_student_name_at_minimum_length():
     name = "A" * MINIMUM_STUDENT_NAME_LENGTH
 
-    assert validate_student_name(name) == name
+    assert validate_student_name(name) == name.title()
 
 
 def test_student_name_at_maximum_length():
     name = "A" * MAXIMUM_STUDENT_NAME_LENGTH
 
-    assert validate_student_name(name) == name
+    assert validate_student_name(name) == name.title()
 
 
 def test_student_name_exceeds_maximum_length(monkeypatch):
@@ -164,6 +170,4 @@ def test_student_level_retries_until_valid(monkeypatch):
     valid_level = next(iter(STUDENT_LEVELS))
     mock_inputs(monkeypatch, ["invalid", "another_invalid", valid_level])
 
-    # This test requires validate_student_level
-    # to use a while loop.
     assert validate_student_level("invalid_level") == valid_level
