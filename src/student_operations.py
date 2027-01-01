@@ -101,3 +101,45 @@ def remove_student():
 
     finally:
         conn.close()
+def view_students():
+    conn = get_connection()
+
+    if conn is None:
+        print("Database connection failed.")
+        return
+
+    try:
+        with conn, conn.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT username, student_name, student_level, is_active
+                FROM students
+                ORDER BY username
+                """
+            )
+
+            students = cursor.fetchall()
+
+            if not students:
+                print("No students found.")
+                return
+
+            print("\n========== Students List ==========")
+
+            for student in students:
+                username, name, level, is_active = student
+
+                status = "Active" if is_active else "Inactive"
+
+                print(f"""
+Username: {username}
+Name: {name}
+Level: {level}
+Status: {status}
+------------------------------------""")
+
+    except Exception as e:  # noqa: BLE001
+        print(f"Error fetching students: {e}")
+
+    finally:
+        conn.close()

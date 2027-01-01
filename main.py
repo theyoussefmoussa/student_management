@@ -1,4 +1,9 @@
-from src.student_operations import add_student, deactivate_student, remove_student
+from src.student_operations import (
+    add_student,
+    deactivate_student,
+    remove_student,
+    view_students,
+)
 
 print('-' * 30, "Student Management System", '-' * 30)
 while True:
@@ -6,6 +11,7 @@ while True:
     print('1. Add a student')
     print('2. Deactivate a student')
     print('3. Remove a student')
+    print('4. View all students')
     print('0. Exit')
 
     choice = input('Enter your choice: ')
@@ -23,5 +29,7 @@ while True:
     elif choice == '3':
         remove_student()
         
+    elif choice == '4':
+        view_students()
     else: 
         print('Invalid choice. Please try again.')
