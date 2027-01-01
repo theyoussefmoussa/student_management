@@ -66,3 +66,38 @@ def deactivate_student():
         if cursor:
             cursor.close()
         conn.close()
+
+def remove_student():
+    username = validate_student_username(
+        input("Enter the student's username to remove: ")
+    )
+
+    conn = get_connection()
+
+    if conn is None:
+        print("Database connection failed.")
+        return
+
+    try:
+        with conn, conn.cursor() as cursor:
+            cursor.execute(
+                """
+                    DELETE FROM students
+                    WHERE username = %s
+                    RETURNING username
+                    """,
+                (username,)
+            )
+
+            result = cursor.fetchone()
+
+            if result:
+                print(f"Student {username} removed successfully.")
+            else:
+                print("Student not found.")
+
+    except Exception as e:  # noqa: BLE001
+        print(f"Error removing student: {e}")
+
+    finally:
+        conn.close()
