@@ -2,6 +2,7 @@ from src.student_operations import (
     add_student,
     deactivate_student,
     remove_student,
+    view_student_by_username,
     view_students,
 )
 
@@ -12,11 +13,12 @@ while True:
     print('2. Deactivate a student')
     print('3. Remove a student')
     print('4. View all students')
+    print('5. View a student')
     print('0. Exit')
 
-    choice = input('Enter your choice: ')
+    choice = input('Enter your choice: ').strip().lower()
 
-    if choice == '0' or choice.lower() == 'exit':
+    if choice in ('0', 'exit', 'quit'):
         print('Exiting the program.')
         break
     
@@ -31,5 +33,7 @@ while True:
         
     elif choice == '4':
         view_students()
+    elif choice == '5':
+        view_student_by_username()
     else: 
         print('Invalid choice. Please try again.')
